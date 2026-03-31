@@ -1,0 +1,4 @@
+addi x4, x4, 5
+lw x4, 5, x0
+bne x7, x4, -2
+addi x4, x4, 0
