@@ -9,7 +9,8 @@ module control_unit(
     output wire [3:0]  alu_op,
     output wire [3:0]  mem_write_en,
     output wire [1:0]  mux_writeback_con,
-    output wire        mem_enable
+    output wire        mem_enable,
+    output wire        w_en_disp
 );
 
     alu_control alu_ctrl(
@@ -45,6 +46,10 @@ module control_unit(
     mem_enable_control memenable_ctrl(
         .instruction(instruction),
         .mem_enable(mem_enable)
+    );
+    
+    halt_control halt_control_inst(.instruction(instruction),
+                                   .w_en_disp(w_en_disp)
     );
 
 endmodule

@@ -20,6 +20,10 @@ def assemble_line(line, pc, labels):
     instr = t[0].lower()
 
     #-------psuedo--------
+
+    if instr == "halt":
+        return 0x7F
+    
     # ret -> jalr x0,0(x1)
     if instr == "ret":
         rs1 = 1

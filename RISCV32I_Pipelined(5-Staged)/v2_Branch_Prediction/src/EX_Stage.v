@@ -19,6 +19,7 @@ module EX_Stage(
     input wire [1:0]  mux_writeback_con_EX,
     input wire        mem_enable_EX,
 
+    output wire [31:0] alu_res_EX,
     // Datapath outputs to MEM stage
     output wire [31:0] alu_res_MEM,
     output wire [31:0] rt_data_MEM, // Forwarded for store instructions
@@ -67,6 +68,8 @@ module EX_Stage(
 
     // Mux B logic: Select between Register Data and Immediate
     assign muxB_out = (muxB_con_EX) ? fwd_mux_data4 : imm_EX;
+    
+    assign alu_res_EX = alu_result_net;
 
      branch_decision branch_decision_inst (
         .rs1_data(fwd_mux_data3),

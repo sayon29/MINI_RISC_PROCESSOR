@@ -34,6 +34,7 @@ module alu_control(
                                     3'd1:alu_op=11; //MULH
                                     3'd4:alu_op=12; //DIV
                                     3'd6:alu_op=13; //REM
+                                    
                                  endcase
                         end
                         default:alu_op=0;

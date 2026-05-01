@@ -8,10 +8,10 @@ module datapath(
     input wire  [3:0]    mem_write_en, 
     input wire  [1:0]    mux_writeback_con, 
     input wire           mem_enable,
-    
-    output wire  [31:0]  write_back_data_WB,
+  
     output wire          alu_overflow,
-    output wire [31:0]   instruction_ID
+    output wire [31:0]   instruction_ID,
+    output wire [31:0]   alu_result
 );
 
     wire [31:0] pc_ID;
@@ -51,9 +51,11 @@ module datapath(
     wire [31:0] alu_res_WB;
     wire [31:0] pc_WB;
     wire [31:0] memdata_WB;
+    wire [31:0] memdata_WB;
     wire [4:0]  rd_addr_WB;
     wire [1:0]  mux_writeback_con_WB;
     wire        reg_write_en_WB;
+    wire  [31:0]  write_back_data_WB;
 
     wire [31:0] pc_plus_off;
     wire        branch_taken;
@@ -175,6 +177,8 @@ module datapath(
         .mem_write_en_EX(mem_write_en_EX),
         .mux_writeback_con_EX(mux_writeback_con_EX),
         .mem_enable_EX(mem_enable_EX),
+        
+        .alu_res_EX(alu_result),
 
         // Datapath outputs to MEM stage
         .alu_res_MEM(alu_res_MEM),

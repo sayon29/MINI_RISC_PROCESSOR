@@ -23,16 +23,16 @@ module alu(
             4'd7 :out = in_1>>in_2[4:0];  //in_1 offset SRL
             4'd8 :out = in_1<<in_2[4:0];  //in_1 offset SLL
             4'd9 :out = $signed(in_1)>>>in_2[4:0];  //in_1 offset SRA
-            4'd10 :begin                            //MUL
-                    temp=$signed(in_2)*$signed(in_1);
-                    out=temp[31:0];
-                   end
-            4'd11 :begin                            //MULH
-                    temp=$signed(in_2)*$signed(in_1);
-                    out=temp[63:32];
-                   end 
-            4'd12 :out=in_1/in_2 ;   //DIV      
-            4'd13 :out=in_1%in_2;    //REM        
+//            4'd10 :begin                            //MUL
+//                    temp=$signed(in_2)*$signed(in_1);
+//                    out=temp[31:0];
+//                   end
+//            4'd11 :begin                            //MULH
+//                    temp=$signed(in_2)*$signed(in_1);
+//                    out=temp[63:32];
+//                   end 
+//            4'd12 :out=in_1/in_2 ;   //DIV      
+//            4'd13 :out=in_1%in_2;    //REM        
             4'd14 :out=(in_1<in_2)?1:0; //SLT
             4'd15 :out=($unsigned(in_1)>$unsigned(in_2))?1:0; //SLTU           
             default: out=0;
