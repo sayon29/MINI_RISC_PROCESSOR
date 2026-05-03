@@ -1,3 +1,5 @@
+`timescale 1ns / 1ps
+
 module ID_Stage(
     input wire clk,
     input wire rst,
@@ -54,7 +56,11 @@ module ID_Stage(
     output wire [31:0] pc_plus_off_EX,
     output wire [31:0] instruction_EX,
     
-    input wire wrong_pred
+    input wire wrong_pred,
+    
+    output wire flush_id,
+    output wire flush_if,
+    output wire freeze
 );
 
     wire [31:0] imm_out_net;
@@ -75,6 +81,11 @@ module ID_Stage(
     
     assign fwd_mux_data1 = fwd_con1 ? write_back_data_WB: rs_data_ID;
     assign fwd_mux_data2 = fwd_con2 ? write_back_data_WB: rt_data_ID;
+    
+    
+    assign flush_id = flush_ID && !freeze;
+    assign freeze = freeze_PC;
+    assign flush_if = flush_IF;
     
     // Immediate generator
     imm_generate imm_gen_inst (
@@ -132,7 +143,7 @@ module ID_Stage(
         .in(pc_ID),
         .clk(clk),
         .flush(flush_ID),
-        .freeze(0),
+        .freeze(1'b0),
         .rst(rst)
     );
 
@@ -141,7 +152,7 @@ module ID_Stage(
         .in(imm_out_net),
         .clk(clk),
         .flush(flush_ID),
-        .freeze(0),
+        .freeze(1'b0),
         .rst(rst)
     );
 
@@ -150,7 +161,7 @@ module ID_Stage(
         .in(fwd_mux_data1),
         .clk(clk),
         .flush(flush_ID),
-        .freeze(0),
+        .freeze(1'b0),
         .rst(rst)
     );
 
@@ -159,7 +170,7 @@ module ID_Stage(
         .in(fwd_mux_data2),
         .clk(clk),
         .flush(flush_ID),
-        .freeze(0),
+        .freeze(1'b0),
         .rst(rst)
     );
 
@@ -168,7 +179,7 @@ module ID_Stage(
         .in(rd_addr_ID),
         .clk(clk),
         .flush(flush_ID),
-        .freeze(0),
+        .freeze(1'b0),
         .rst(rst)
     );
     
@@ -177,7 +188,7 @@ module ID_Stage(
         .in(instruction_ID),
         .clk(clk),
         .flush(flush_ID),
-        .freeze(0),
+        .freeze(1'b0),
         .rst(rst)
     );
     
@@ -272,7 +283,7 @@ module ID_Stage(
         .clk(clk),
         .rst(rst),
         .flush(flush_ID),
-        .freeze(0)
+        .freeze(1'b0)
     );
     
     register_5bit rd_addr_reg (
@@ -280,7 +291,7 @@ module ID_Stage(
         .in(rd_addr_ID),
         .clk(clk),
         .flush(flush_ID),
-        .freeze(0),
+        .freeze(1'b0),
         .rst(rst)
     );
 

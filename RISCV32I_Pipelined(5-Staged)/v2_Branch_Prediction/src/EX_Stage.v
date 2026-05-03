@@ -1,3 +1,5 @@
+`timescale 1ns / 1ps
+
 module EX_Stage(
     input wire clk,
     input wire rst,
@@ -96,35 +98,35 @@ module EX_Stage(
     // These registers transition the signals from the EX stage to the MEM stage
     
     register_32bit alu_res_reg (
-        .out(alu_res_MEM), .in(alu_result_net), .clk(clk), .flush(0), .freeze(0), .rst(rst)
+        .out(alu_res_MEM), .in(alu_result_net), .clk(clk), .flush(1'b0), .freeze(1'b0), .rst(rst)
     );
 
     register_32bit rt_data_pass_reg (
-        .out(rt_data_MEM), .in(rt_data_EX), .clk(clk), .flush(0), .freeze(0), .rst(rst)
+        .out(rt_data_MEM), .in(rt_data_EX), .clk(clk), .flush(1'b0), .freeze(1'b0), .rst(rst)
     );
 
     register_32bit pc_pass_reg (
-        .out(pc_MEM), .in(pc_EX), .clk(clk), .flush(0), .freeze(0), .rst(rst)
+        .out(pc_MEM), .in(pc_EX), .clk(clk), .flush(1'b0), .freeze(1'b0), .rst(rst)
     );
 
     register_5bit rd_addr_reg (
-        .out(rd_addr_MEM), .in(rd_addr_EX), .clk(clk), .flush(0), .freeze(0), .rst(rst)
+        .out(rd_addr_MEM), .in(rd_addr_EX), .clk(clk), .flush(1'b0), .freeze(1'b0), .rst(rst)
     );
 
     register_1bit reg_write_reg (
-        .out(reg_write_en_MEM), .in(reg_write_en_EX), .clk(clk), .flush(0), .rst(rst)
+        .out(reg_write_en_MEM), .in(reg_write_en_EX), .clk(clk), .flush(1'b0), .rst(rst)
     );
 
     register_4bit mem_write_reg (
-        .out(mem_write_en_MEM), .in(mem_write_en_EX), .clk(clk), .flush(0), .rst(rst)
+        .out(mem_write_en_MEM), .in(mem_write_en_EX), .clk(clk), .flush(1'b0), .rst(rst)
     );
 
     register_2bit mux_wb_reg (
-        .out(mux_writeback_con_MEM), .in(mux_writeback_con_EX), .clk(clk), .flush(0), .rst(rst)
+        .out(mux_writeback_con_MEM), .in(mux_writeback_con_EX), .clk(clk), .flush(1'b0), .rst(rst)
     );
 
     register_1bit mem_en_reg (
-        .out(mem_enable_MEM), .in(mem_enable_EX), .clk(clk), .flush(0), .rst(rst)
+        .out(mem_enable_MEM), .in(mem_enable_EX), .clk(clk), .flush(1'b0), .rst(rst)
     );
 
 endmodule

@@ -1,3 +1,5 @@
+`timescale 1ns / 1ps
+
 module IF_Stage(
     input wire clk,
     input wire rst,
@@ -26,7 +28,7 @@ module IF_Stage(
         .out(pc_net),
         .in(new_pc),
         .clk(clk),
-        .flush(0),
+        .flush(1'b0),
         .freeze(freeze_PC),
         .rst(rst)
     );

@@ -1,3 +1,5 @@
+`timescale 1ns / 1ps
+
 module datapath(
     input wire           clk,
     input wire           rst,
@@ -11,7 +13,11 @@ module datapath(
   
     output wire          alu_overflow,
     output wire [31:0]   instruction_ID,
-    output wire [31:0]   alu_result
+    output wire [31:0]   alu_result,
+    
+    output wire   flush_if,
+    output wire   flush_id,
+    output wire   freeze
 );
 
     wire [31:0] pc_ID;
@@ -50,7 +56,6 @@ module datapath(
     
     wire [31:0] alu_res_WB;
     wire [31:0] pc_WB;
-    wire [31:0] memdata_WB;
     wire [31:0] memdata_WB;
     wire [4:0]  rd_addr_WB;
     wire [1:0]  mux_writeback_con_WB;
@@ -141,7 +146,11 @@ module datapath(
         .flush_IF(flush_IF),
         
         .pred_out_EX(pred_out_EX),
-        .wrong_pred(wrong_pred)
+        .wrong_pred(wrong_pred),
+        
+        .flush_id(flush_id),
+        .flush_if(flush_if),
+        .freeze(freeze)
     );
     
     reg_bank reg_file_inst(
