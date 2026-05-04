@@ -102,7 +102,7 @@ module EX_Stage(
     );
 
     register_32bit rt_data_pass_reg (
-        .out(rt_data_MEM), .in(rt_data_EX), .clk(clk), .flush(1'b0), .freeze(1'b0), .rst(rst)
+        .out(rt_data_MEM), .in(fwd_mux_data4), .clk(clk), .flush(1'b0), .freeze(1'b0), .rst(rst)
     );
 
     register_32bit pc_pass_reg (

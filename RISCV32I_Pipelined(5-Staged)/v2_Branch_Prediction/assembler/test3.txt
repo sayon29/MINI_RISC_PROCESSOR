@@ -1,0 +1,67 @@
+# =========================================================
+# BOOTH MULTIPLICATION
+# mem[0] = M
+# mem[1] = Q
+# mem[2] = result
+# =========================================================
+
+lw   x6, 0(x0)        # M
+lw   x4, 1(x0)        # Q
+
+li   x3, 0            # A = 0
+li   x5, 0            # Q-1 = 0
+li   x7, 32           # count = 32
+
+loop:
+
+# -------------------------
+# check (Q0, Q-1)
+# -------------------------
+
+andi x8, x4, 1        # Q0
+
+beq  x8, x5, shift    # if Q0 == Q-1 → no op
+
+beq  x8, x0, case_10  # Q0 = 0, Q-1 = 1 → A = A - M
+
+# case 01 → A = A + M
+add  x3, x3, x6
+j    shift
+
+case_10:
+sub  x3, x3, x6
+
+# -------------------------
+# arithmetic right shift [A, Q, Q-1]
+# -------------------------
+
+shift:
+
+# Q-1 = Q0
+andi x5, x4, 1
+
+# Q >> 1 (LSB comes from A LSB)
+andi x9, x3, 1
+
+srli x3, x3, 1
+
+srli x4, x4, 1
+
+# insert A LSB into Q MSB
+slli x9, x9, 31
+or   x4, x4, x9
+
+# -------------------------
+# decrement counter
+# -------------------------
+
+addi x7, x7, -1
+bne  x7, x0, loop
+
+# -------------------------
+# store result
+# -------------------------
+
+sw   x4, 2(x0)  
+addi x4, x0, 0 
+halt

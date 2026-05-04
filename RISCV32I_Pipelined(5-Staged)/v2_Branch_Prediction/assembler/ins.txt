@@ -1,4 +1,6 @@
-addi x5, x0, 8
-addi x5, x5, 9
-bne x6, x5, -1
-halt
+li   x5, 1       # Pointer to the first element (MEM[1])
+lw   x6, 0(x5)   # Load the value 5 into register x6
+lw   x7, 1(x5)   # Load the value 3 into register x7
+sw   x7, 0(x5)   # Overwrite MEM[1] with 3. x6 must still hold 5
+sw   x6, 1(x5)   # Overwrite MEM[2] with 5. Swap complete
+halt             # End of test

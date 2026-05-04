@@ -1,0 +1,121 @@
+# =========================================================
+# LOAD DIMENSIONS
+# =========================================================
+
+lw   x1, 0(x0)        # R
+lw   x2, 1(x0)        # C
+
+# =========================================================
+# COMPUTE SIZE = R * C (NO MUL)
+# =========================================================
+
+li   x6, 0            # size
+li   x9, 0            # i counter
+
+mul_loop:
+beq  x9, x1, mul_done
+add  x6, x6, x2
+addi x9, x9, 1
+j    mul_loop
+
+mul_done:
+
+# =========================================================
+# BASE ADDRESSES
+# =========================================================
+
+li   x5, 2            # A base
+add  x10, x5, x6      # B base
+add  x11, x10, x6     # AT base
+add  x12, x11, x6     # C base
+
+# =========================================================
+# TRANSPOSE + ADDITION
+# We avoid i*C multiplication by linear scanning trick
+# =========================================================
+
+li   x3, 0            # row i
+li   x4, 0            # col j
+
+# pointers
+add  x13, x5, x0      # ptrA
+add  x14, x10, x0     # ptrB
+add  x15, x11, x0     # ptrAT
+add  x16, x12, x0     # ptrC
+
+loop_i:
+
+beq  x3, x1, done
+
+li   x4, 0
+
+loop_j:
+
+beq  x4, x2, next_i
+
+# index = i*C + j (computed incrementally not via MUL)
+# We rebuild address each time safely:
+
+# ---- A[i][j]
+add  x9, x3, x0
+li   x17, 0
+
+calc_a:
+beq  x9, x0, a_row_done
+add  x17, x17, x2
+addi x9, x9, -1
+j    calc_a
+
+a_row_done:
+add  x17, x17, x4
+add  x17, x17, x5
+lw   x18, 0(x17)
+
+# ---- B[i][j]
+add  x9, x3, x0
+li   x19, 0
+
+calc_b:
+beq  x9, x0, b_row_done
+add  x19, x19, x2
+addi x9, x9, -1
+j    calc_b
+
+b_row_done:
+add  x19, x19, x4
+add  x19, x19, x10
+lw   x20, 0(x19)
+
+# ---- transpose index AT[j][i]
+add  x9, x4, x0
+li   x21, 0
+
+calc_at:
+beq  x9, x0, at_done
+add  x21, x21, x1
+addi x9, x9, -1
+j    calc_at
+
+at_done:
+add  x21, x21, x3
+add  x21, x21, x11
+
+# store transpose
+sw   x18, 0(x21)
+
+# add into C
+add  x18, x18, x20
+add  x21, x21, x6   # reuse logic idea for C base offset
+sw   x18, 0(x21)
+
+addi x4, x4, 1
+j    loop_j
+
+next_i:
+addi x3, x3, 1
+j    loop_i
+
+done:
+lw   x22, 4(x0)      
+addi x23, x22, 0      
+halt

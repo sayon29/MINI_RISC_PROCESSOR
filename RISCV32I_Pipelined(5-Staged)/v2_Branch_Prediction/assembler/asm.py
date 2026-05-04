@@ -1,4 +1,5 @@
 import re
+import sys
 
 def clean(line):
     line = line.split('#')[0].split('//')[0]
@@ -247,17 +248,28 @@ def write_coe(filename, data, radix, is_binary=False):
 
 # -------- MAIN --------
 
-with open("test1.txt") as f:
-    pass
+if len(sys.argv) < 2:
+    print("Usage: python assembler.py <inputfile>")
+    sys.exit(1)
 
-encoded = assemble_file("test1.txt")
+input_file = sys.argv[1]
+
+encoded = assemble_file(input_file)
 
 if encoded:
 
-    write_coe("hex.coe", encoded, 16)
-    write_coe("binary.coe", encoded, 2, True)
+    # remove extension
+    base_name = input_file.rsplit('.', 1)[0]
+
+    hex_file = base_name + ".coe"
+    bin_file = base_name + "_binary.coe"
+
+    write_coe(hex_file, encoded, 16)
+    write_coe(bin_file, encoded, 2, True)
 
     print("Assembled", len(encoded), "instructions")
+    print("Generated:", hex_file)
+    print("Generated:", bin_file)
 
 else:
     print("No instructions found")
