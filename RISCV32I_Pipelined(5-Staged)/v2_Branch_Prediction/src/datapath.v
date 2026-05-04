@@ -11,7 +11,7 @@ module datapath(
     input wire  [1:0]    mux_writeback_con, 
     input wire           mem_enable,
   
-    output wire          alu_overflow,
+    //output wire          alu_overflow,
     output wire [31:0]   instruction_ID,
     output wire [31:0]   alu_result,
     
@@ -177,7 +177,7 @@ module datapath(
         .rd_addr_EX(rd_addr_EX),
         .instruction_EX(instruction_EX),
 
-        .alu_overflow(alu_overflow),
+        //.alu_overflow(alu_overflow),
         // Control signals from ID/EX pipeline registers
         .reg_write_en_EX(reg_write_en_EX),
         .muxA_con_EX(muxA_con_EX),

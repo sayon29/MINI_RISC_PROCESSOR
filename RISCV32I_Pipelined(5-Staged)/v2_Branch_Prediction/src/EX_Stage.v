@@ -41,17 +41,17 @@ module EX_Stage(
     output wire        wrong_pred,
     input  wire        pred_out_EX,
     input  wire [31:0] pc_plus_off_EX,
-    output wire [31:0] real_pc,
+    output wire [31:0] real_pc
     
     // Status signals
-    output wire        alu_overflow
+    //output wire        alu_overflow
 );
 
     // Internal wires for Mux outputs
     wire [31:0] muxA_out;
     wire [31:0] muxB_out;
     wire [31:0] alu_result_net;
-    wire        alu_carry; // Optional: not usually forwarded to MEM
+    //wire        alu_carry; // Optional: not usually forwarded to MEM
     wire [31:0] fwd_mux_data3;
     wire [31:0] fwd_mux_data4;
     
@@ -89,9 +89,9 @@ module EX_Stage(
         .in_1(muxA_out), 
         .in_2(muxB_out), 
         .ALU_CON(alu_op_EX),
-        .out(alu_result_net), 
-        .OV(alu_overflow), 
-        .CY(alu_carry)
+        .out(alu_result_net) 
+        //.OV(alu_overflow), 
+        //.CY(alu_carry)
     );
 
     // --- EX/MEM Pipeline Registers ---

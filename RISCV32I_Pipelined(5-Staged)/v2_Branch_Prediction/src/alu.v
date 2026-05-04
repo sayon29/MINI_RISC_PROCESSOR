@@ -4,9 +4,9 @@ module alu(
     input signed [31:0] in_1,
     input signed [31:0] in_2,
     input [3:0] ALU_CON,
-    output reg signed [31:0] out,
-    output reg CY,
-    output reg OV 
+    output reg signed [31:0] out
+    //output reg CY,
+    //output reg OV 
 );
 
     reg signed [63:0] temp;

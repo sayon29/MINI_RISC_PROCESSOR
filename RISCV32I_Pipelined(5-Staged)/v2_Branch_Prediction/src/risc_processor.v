@@ -16,7 +16,7 @@ module risc_processor(
     wire        reg_write_en, muxA_con, muxB_con, dest_reg_sel;
     wire [3:0]  alu_op, mem_write_en;
     wire [1:0]  mux_writeback_con;
-    wire        alu_overflow;
+    //wire        alu_overflow;
     wire        mem_enable;
     wire [31:0] rd_data_out;
     reg [15:0] clk_reg;
@@ -63,7 +63,7 @@ module risc_processor(
         .mem_write_en(mem_write_en),
         .mux_writeback_con(mux_writeback_con),
         .instruction_ID(instruction), 
-        .alu_overflow(alu_overflow),
+        //.alu_overflow(alu_overflow),
         .mem_enable(mem_enable),
         .alu_result(alu_result),
         .flush_if(flush_if),

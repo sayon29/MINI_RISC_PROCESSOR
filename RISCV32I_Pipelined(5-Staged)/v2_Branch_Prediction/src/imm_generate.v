@@ -10,8 +10,7 @@ module imm_generate(
 
             // I-Type (ADDI, LW, JALR)
             7'b0010011,
-            7'b0000011,
-            7'b1100111: begin
+            7'b0000011: begin
                 imm_out = {{20{instruction[31]}}, instruction[31:20]};
             end
 

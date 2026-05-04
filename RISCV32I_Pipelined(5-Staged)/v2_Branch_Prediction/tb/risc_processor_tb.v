@@ -5,19 +5,13 @@ module risc_processor_tb();
     // Inputs
     reg clk;
     reg rst;
-
-    // Outputs
-    wire [31:0] alu_result;
-    wire [31:0] npc;
-    wire [31:0] rd_data;
-
+    wire [15:0] disp;
     // Instantiate Top Level Processor
     risc_processor uut (
         .clk(clk),
         .rst(rst),
-        .alu_result(alu_result),
-        .npc(npc),
-        .rd_data(rd_data)
+        .switch(2'b01),
+        .disp(disp)
     );
 
     // Clock Generation (100MHz)
@@ -42,6 +36,12 @@ module risc_processor_tb();
         #1; // Wait for signals to settle after clock edge
         $display("\n==================== TIME: %0t ====================", $time);
         
+        $display("display_reg: %h", disp);
+        $display("clks: %h", uut.clks);
+        $display("clk_reg: %h", uut.clk_reg);
+        $display("stalls: %h", uut.stalls);
+        $display("stall_reg: %h", uut.stall_reg);
+        
         // IF STAGE
         $display("--- IF STAGE ---");
         // Accessing pc_net inside datapath -> IF_Stage [cite: 1, 3]
@@ -64,8 +64,6 @@ module risc_processor_tb();
         $display("FLUSH ID DF: %h", uut.datapath_inst.ID_Stage_inst.hazard_control_inst.flush_ID_DF);
         $display("FLUSH ID BD: %h", uut.datapath_inst.ID_Stage_inst.hazard_control_inst.flush_ID_BD);  
         $display("FLUSH IF BD: %h", uut.datapath_inst.ID_Stage_inst.hazard_control_inst.flush_IF_BD);
-        $display("CHECK RS1: %h", uut.datapath_inst.ID_Stage_inst.dataforwarding_control_inst.check_rs1);
-        $display("CHECK RS2: %h", uut.datapath_inst.ID_Stage_inst.dataforwarding_control_inst.check_rs2);
         $display("FWD CON 1: %h", uut.datapath_inst.ID_Stage_inst.dataforwarding_control_inst.fwd_con1);
         $display("FWD CON 2: %h", uut.datapath_inst.ID_Stage_inst.dataforwarding_control_inst.fwd_con2);
         $display("FWD CON 3: %h", uut.datapath_inst.ID_Stage_inst.dataforwarding_control_inst.fwd_con3);
@@ -87,10 +85,10 @@ module risc_processor_tb();
         $display("MUXB_OUT:    %h", uut.datapath_inst.EX_Stage_inst.muxB_out); 
         $display("Imm_EX:      %h", uut.datapath_inst.imm_EX); 
         $display("ALU_Out_Net: %h", uut.datapath_inst.EX_Stage_inst.alu_result_net);
-        $display("Overflow:    %b", uut.alu_overflow); 
+        //$display("Overflow:    %b", uut.alu_overflow); 
         $display("ALUOP_EX:    %h", uut.datapath_inst.alu_op_EX); 
         $display("RDADDR_EX:    %h", uut.datapath_inst.rd_addr_EX); 
-        $display("CARRY BIT:    %h", uut.datapath_inst.EX_Stage_inst.alu_carry);
+        //$display("CARRY BIT:    %h", uut.datapath_inst.EX_Stage_inst.alu_carry);
         $display("REAL PC CON:    %h", uut.datapath_inst.EX_Stage_inst.branch_decision_inst.real_pc_con);
         $display("WRONG PRED:    %h", uut.datapath_inst.EX_Stage_inst.branch_decision_inst.wrong_pred);
         $display("RS1 DATA:    %h", uut.datapath_inst.EX_Stage_inst.branch_decision_inst.rs1_data);

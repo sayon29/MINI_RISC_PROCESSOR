@@ -21,8 +21,8 @@ always @(posedge clk)begin
         if(mem_write_en==4'b0001) mem [addr][7:0] <=in[7:0]; //SB
         else if(mem_write_en==4'b0011) mem [addr][15:0] <=in[15:0]; //SH
         else if(mem_write_en==4'b1111) mem [addr]<=in[31:0]; //SW
-        out<=mem[addr];   //read
+        out <= mem[addr];
     end
-end
+end           
 
 endmodule
