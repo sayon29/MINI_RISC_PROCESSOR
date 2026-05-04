@@ -11,7 +11,7 @@ module datapath(
     input wire  [1:0]    mux_writeback_con, 
     input wire           mem_enable,
   
-    output wire          alu_overflow,
+    //output wire          alu_overflow,
     output wire [31:0]   instruction_ID,
     output wire [31:0]   alu_result,
     
