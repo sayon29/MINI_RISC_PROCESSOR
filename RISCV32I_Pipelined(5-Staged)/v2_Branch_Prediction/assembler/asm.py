@@ -247,10 +247,10 @@ def write_coe(filename, data, radix, is_binary=False):
 
 # -------- MAIN --------
 
-with open("ins.txt") as f:
+with open("test1.txt") as f:
     pass
 
-encoded = assemble_file("ins.txt")
+encoded = assemble_file("test1.txt")
 
 if encoded:
 
