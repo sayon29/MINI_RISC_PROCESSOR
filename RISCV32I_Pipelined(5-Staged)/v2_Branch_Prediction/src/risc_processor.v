@@ -34,8 +34,11 @@ module risc_processor(
     assign inst_exec = clk_reg - stall_reg;
     
     always@(posedge clk) begin
-        clks <= clks + 1;
-        if(clks > 1) stalls <= stalls + freeze + flush_if + flush_id;
+        if(rst) clks <= 0;
+        else begin
+            clks <= clks + 1;
+            if(clks > 1) stalls <= stalls + freeze + flush_if + flush_id;
+        end
     end
     
     wire halt_control;

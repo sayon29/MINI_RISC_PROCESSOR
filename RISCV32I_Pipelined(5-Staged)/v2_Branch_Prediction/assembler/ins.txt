@@ -1,4 +1,4 @@
 addi x5, x0, 8
-lw x6, 0(x0)
+addi x5, x5, 9
 bne x6, x5, -1
 halt
