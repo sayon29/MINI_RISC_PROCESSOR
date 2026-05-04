@@ -1,3 +1,5 @@
+`timescale 1ns / 1ps
+
 module ID_Stage(
     input wire clk,
     input wire rst,

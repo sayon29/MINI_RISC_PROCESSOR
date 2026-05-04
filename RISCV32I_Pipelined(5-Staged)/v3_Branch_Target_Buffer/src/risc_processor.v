@@ -1,3 +1,5 @@
+`timescale 1ns / 1ps
+
 module risc_processor(
     input  wire        clk,
     input  wire        rst,
